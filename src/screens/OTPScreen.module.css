@@ -1,0 +1,218 @@
+.shell {
+  width: 100%;
+  max-width: 390px;
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+}
+
+/* ── HEADER ────────────────────────────────────────────── */
+
+.header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  padding-top: env(safe-area-inset-top);
+  height: calc(56px + env(safe-area-inset-top));
+}
+
+.backBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.backBtn:active {
+  opacity: 0.5;
+}
+
+.brand {
+  flex: 1;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 800;
+  color: #E91E8C;
+  letter-spacing: -0.3px;
+}
+
+.backBtnPlaceholder {
+  width: 36px;
+  flex-shrink: 0;
+}
+
+/* ── CONTENT (outer flex shell above keyboard) ─────────── */
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+/* ── OTP CONTENT (the block that shifts up to clear keyboard) */
+
+.otpContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /*
+   * Keyboard is 35dvh tall and position:absolute (doesn't push flex layout).
+   * Shift the content up by half the keyboard height so it's centered in
+   * the visible area (space above keyboard) rather than the full remaining height.
+   */
+  transform: translateY(calc(-35dvh / 2));
+  will-change: transform;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── LOCK ICON ─────────────────────────────────────────── */
+
+.lockWrap {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: #fce7f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ── TITLE & SUBTITLE ──────────────────────────────────── */
+
+.title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #111;
+  letter-spacing: -0.4px;
+  margin: 0;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.editBtn {
+  background: none;
+  border: none;
+  color: #E91E8C;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.editBtn:active {
+  opacity: 0.6;
+}
+
+/* ── OTP BOXES (25% smaller than original 68px) ────────── */
+
+.otpRow {
+  display: flex;
+  gap: 11px;
+  margin-top: 20px;
+}
+
+.otpBox {
+  width: 51px;
+  height: 51px;
+  border: 1.5px solid #ddd;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 150ms;
+  flex-shrink: 0;
+}
+
+.otpBoxActive {
+  border-color: #E91E8C;
+}
+
+.otpBoxFilled {
+  border-color: #ddd;
+}
+
+.otpDot {
+  font-size: 14px;
+  color: #111;
+  line-height: 1;
+}
+
+/* ── LOADER ────────────────────────────────────────────── */
+
+.loaderWrap {
+  height: 32px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  will-change: opacity;
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loaderWrapVisible {
+  opacity: 1;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid rgba(233, 30, 140, 0.2);
+  border-top-color: #E91E8C;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.verifyingText {
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+}
+
+.resendText {
+  font-size: 13px;
+  font-weight: 700;
+  color: #444;
+  margin-top: 4px;
+}
+
+.supportText {
+  font-size: 12px;
+  font-weight: 500;
+  color: #999;
+  margin-top: 6px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

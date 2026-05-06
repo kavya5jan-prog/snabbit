@@ -1,0 +1,470 @@
+/* ── SHELL ──────────────────────────────────────────────── */
+
+.shell {
+  width: 100%;
+  max-width: 390px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #f2f2f2;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  will-change: opacity, transform;
+  transition:
+    opacity 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shellVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.shellExiting {
+  opacity: 0;
+  transform: scale(0.98);
+  transition:
+    opacity 300ms ease-out,
+    transform 300ms ease-out;
+}
+
+/* ── TOP NAV BAR ────────────────────────────────────────── */
+
+.topBar {
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  padding-right: 16px;
+  padding-top: calc(env(safe-area-inset-top) + 10px);
+  padding-bottom: 10px;
+  background: #fff;
+  border-bottom: 1px solid #ebebeb;
+  flex-shrink: 0;
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  padding: 4px 6px 4px 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.backBtn:active { opacity: 0.5; }
+
+.navTitle {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111;
+  letter-spacing: -0.3px;
+  flex: 1;
+}
+
+.navHelpBtn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3b2f8f;
+  cursor: pointer;
+  padding: 4px 0;
+  -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+}
+
+.navHelpBtn:active { opacity: 0.6; }
+
+/* ── PINK HERO HEADER (matches AddressInputScreen exactly) ── */
+
+.header {
+  background: #E91E8C;
+  flex-shrink: 0;
+  padding: 34px 20px 40px;
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatarWrap {
+  position: relative;
+  flex-shrink: 0;
+  align-self: flex-end;
+  padding-bottom: 2px;
+}
+
+.avatarCircle {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.avatarImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.avatarLetter {
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+.verifiedBadge {
+  position: absolute;
+  bottom: 2px;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #E91E8C;
+  border: 1.5px solid #E91E8C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.expertInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.expertBadgeRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 20px;
+  padding: 3px 10px 3px 7px;
+  align-self: flex-start;
+  margin-bottom: 4px;
+}
+
+.expertBadgeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #7dda8a;
+  flex-shrink: 0;
+}
+
+.expertBadgeText {
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.1px;
+}
+
+.expertName {
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+}
+
+.expertEta {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: -0.1px;
+}
+
+.otpCard {
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-width: 88px;
+  align-self: center;
+}
+
+.otpLabel {
+  font-size: 8.5px;
+  font-weight: 800;
+  color: #666;
+  letter-spacing: 0.9px;
+}
+
+.otpDigits {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 6px;
+  line-height: 1;
+}
+
+/* ── SCROLLABLE BODY ────────────────────────────────────── */
+
+.scrollBody {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background: #f2f2f2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── SUCCESS BANNER ─────────────────────────────────────── */
+
+.successBanner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff5f9;
+  border-radius: 14px;
+  margin: 16px 16px 0;
+  padding: 14px 16px;
+}
+
+.successText {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.1px;
+}
+
+/* ── HEADING ────────────────────────────────────────────── */
+
+.headingPad {
+  padding: 18px 16px 4px;
+}
+
+.heading {
+  font-size: 26px;
+  font-weight: 800;
+  color: #111;
+  letter-spacing: -0.6px;
+  line-height: 1.18;
+  margin: 0 0 6px;
+}
+
+.subheading {
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+  margin: 0;
+  letter-spacing: -0.1px;
+}
+
+/* ── CARD ───────────────────────────────────────────────── */
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  margin: 16px 16px 0;
+  padding: 18px 18px 10px;
+}
+
+.cardSectionLabel {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #aaa;
+  letter-spacing: 0.8px;
+  margin-bottom: 16px;
+}
+
+/* ── STEPPER ────────────────────────────────────────────── */
+
+.stepper {
+  display: flex;
+  flex-direction: column;
+}
+
+.stepRow {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.stepLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 26px;
+}
+
+.stepIconWrap {
+  flex-shrink: 0;
+}
+
+.stepConnector {
+  width: 2px;
+  flex: 1;
+  min-height: 20px;
+  background: #3a7d44;
+  margin: 3px 0;
+}
+
+.stepConnectorPending {
+  background: repeating-linear-gradient(
+    to bottom,
+    #ccc 0px,
+    #ccc 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.stepContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 18px;
+  min-width: 0;
+}
+
+.stepLabel {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  letter-spacing: -0.2px;
+}
+
+.stepLabelPending {
+  color: #aaa;
+  font-weight: 500;
+}
+
+.stepSub {
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+  letter-spacing: -0.1px;
+}
+
+
+/* ── SAVED ADDRESS CARD ─────────────────────────────────── */
+
+.savedCard {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  padding: 14px 16px;
+  margin: 16px 16px 0;
+  gap: 12px;
+}
+
+.savedCardLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.savedCardText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.savedCardLabel {
+  font-size: 10px;
+  font-weight: 700;
+  color: #999;
+  letter-spacing: 0.5px;
+}
+
+.savedCardValue {
+  font-size: 14px;
+  font-weight: 500;
+  color: #111;
+  letter-spacing: -0.1px;
+}
+
+/* ── SCROLL PAD ─────────────────────────────────────────── */
+
+.scrollPad {
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ── DUAL CTA FOOTER ────────────────────────────────────── */
+
+.footer {
+  flex-shrink: 0;
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
+  background: transparent;
+  border-top: none;
+}
+
+.callBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-width: 100px;
+  height: 52px;
+  border: 1.5px solid #ddd;
+  border-radius: 14px;
+  background: #fff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  color: #111;
+  cursor: pointer;
+  padding: 0 20px;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 80ms;
+}
+
+.callBtn:active { opacity: 0.6; }
+
+.chatBtn {
+   width: 100%;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f0449a 0%, #E91E8C 60%, #c8177a 100%);
+  box-shadow: 0 4px 16px rgba(233, 30, 140, 0.35);
+  color: #fff;
+  border: none;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: filter 80ms, transform 100ms;
+  will-change: transform;
+}
+
+.chatBtn:active { opacity: 0.85; }

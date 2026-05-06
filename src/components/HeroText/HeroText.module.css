@@ -1,0 +1,22 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 80px 16px 0;
+}
+
+.brand {
+  font-size: 38px;
+  font-weight: 800;
+  color: #E91E8C;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: #444;
+  font-weight: 400;
+  text-align: center;
+}
