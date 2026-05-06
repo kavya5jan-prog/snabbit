@@ -12,12 +12,11 @@
 
   width: 100%;
   max-width: 390px;
-  min-height: 100dvh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: calc(6px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));
-  overflow-x: hidden;
-  overflow-y: auto;
+  padding: 0;
+  overflow: hidden;
   background: var(--offer-bg);
   color: var(--offer-ink);
   opacity: 0;
@@ -58,9 +57,17 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding-top: 16px;
-  padding-bottom: 24px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: calc(16px + env(safe-area-inset-top)) 20px 24px 20px;
+}
+
+.contentInner {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 
 .headerBlock {
@@ -237,16 +244,15 @@
 
 .footer {
   flex-shrink: 0;
-  position: sticky;
-  bottom: 0;
   background: var(--offer-bg);
-  padding-top: 8px;
-  margin-top: 12px;
+  padding: 12px 20px calc(20px + env(safe-area-inset-bottom)) 20px;
   z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  border-top: 1px solid var(--offer-line);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03);
 }
 
 .cta {

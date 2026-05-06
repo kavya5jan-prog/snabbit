@@ -77,7 +77,7 @@
   border: none;
   border-radius: 10px;
   cursor: pointer;
-  gap: 2px;
+  gap: 0.8px;
   box-shadow: 0 1px 0 1.5px rgba(0, 0, 0, 0.22);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -106,14 +106,14 @@
 }
 
 .keyDigit {
-  font-size: 26px;
+  font-size: 19.9px;
   font-weight: 300;
   color: #111;
   line-height: 1;
 }
 
 .keyLetters {
-  font-size: 9px;
+  font-size: 4.4px;
   font-weight: 600;
   color: #444;
   letter-spacing: 0.5px;

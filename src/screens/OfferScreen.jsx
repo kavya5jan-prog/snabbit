@@ -76,45 +76,47 @@ export default function OfferScreen({ onSkip, onBook }) {
   return (
     <main className={`${styles.screen} ${mounted ? styles.visible : ''} ${exiting ? styles.exiting : ''}`}>
       <div className={styles.contentWrap}>
-        <section className={styles.headerBlock}>
-          <h1 className={styles.headline}>
-            A spotless home in <span className={styles.priceAccent}>₹1</span>
-          </h1>
-          <p className={styles.subhead}>
-            Expert at your doorstep in 12 minutes.
-          </p>
-        </section>
+        <div className={styles.contentInner}>
+          <section className={styles.headerBlock}>
+            <h1 className={styles.headline}>
+              A spotless home in <span className={styles.priceAccent}>₹1</span>
+            </h1>
+            <p className={styles.subhead}>
+              Expert at your doorstep in 12 minutes.
+            </p>
+          </section>
 
-        <section className={styles.heroWrap} aria-label="Verified Snabbit cleaning expert">
-          <img src="/images/offer-hero.webp" alt="Snabbit cleaning expert" className={styles.heroImage} />
-          <div className={styles.verifiedBadge}>
-            <ShieldIcon size={14} />
-            <span>Verified Expert</span>
-          </div>
-          <div className={styles.priceTag}>
-            <span className={styles.priceTagStrike}>₹99</span>
-            <span className={styles.priceTagPrice}>₹1</span>
-          </div>
-        </section>
+          <section className={styles.heroWrap} aria-label="Verified Snabbit cleaning expert">
+            <img src="/images/offer-hero.webp" alt="Snabbit cleaning expert" className={styles.heroImage} />
+            <div className={styles.verifiedBadge}>
+              <ShieldIcon size={14} />
+              <span>Verified Expert</span>
+            </div>
+            <div className={styles.priceTag}>
+              <span className={styles.priceTagStrike}>₹99</span>
+              <span className={styles.priceTagPrice}>₹1</span>
+            </div>
+          </section>
 
-        <section className={styles.featureCard} aria-label="Offer details">
-          <FeatureRow
-            icon={<ClockIcon size={16} color="var(--offer-primary)" />}
-            title="30-minute cleaning session"
-            sub="Can help with sweeping, mopping, dusting or bathroom cleaning"
-          />
-          <FeatureRow
-            icon={<BoltIcon size={16} />}
-            title="Arrives in 12 minutes"
-            sub="Live tracking"
-          />
-          <FeatureRow
-            icon={<BadgeIcon size={16} color="var(--offer-primary)" />}
-            title="Trained, background-checked"
-            sub="Aadhar verified experts"
-            last
-          />
-        </section>
+          <section className={styles.featureCard} aria-label="Offer details">
+            <FeatureRow
+              icon={<ClockIcon size={16} color="var(--offer-primary)" />}
+              title="30-minute cleaning session"
+              sub="Can help with sweeping, mopping, dusting or bathroom cleaning"
+            />
+            <FeatureRow
+              icon={<BoltIcon size={16} />}
+              title="Arrives in 12 minutes"
+              sub="Live tracking"
+            />
+            <FeatureRow
+              icon={<BadgeIcon size={16} color="var(--offer-primary)" />}
+              title="Trained, background-checked"
+              sub="Aadhar verified experts"
+              last
+            />
+          </section>
+        </div>
       </div>
 
       <footer className={styles.footer}>
